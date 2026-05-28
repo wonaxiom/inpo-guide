@@ -16,7 +16,7 @@
 body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text-main);font-size:14px;line-height:1.7;}
 
 /* ── 헤더 배너 ── */
-.edit-banner{background:var(--white);border-bottom:1px solid var(--border);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.edit-banner{background:var(--white);border-bottom:1px solid var(--border);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:200;overflow:hidden;}
 .edit-banner-left{display:flex;align-items:center;gap:12px;}
 .header-badge{background:var(--primary);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.5px;}
 .header-title{font-size:18px;font-weight:700;}
@@ -84,9 +84,9 @@ body:not(.edit-mode) .section-header:hover{background:var(--bg);}
 .section-drag-handle{width:28px;height:28px;border-radius:6px;cursor:grab;display:none;align-items:center;justify-content:center;color:var(--text-muted);font-size:14px;flex-shrink:0;background:var(--bg);border:1px solid var(--border);}
 body.edit-mode .section-drag-handle{display:flex;}
 .section-icon{width:34px;height:34px;border-radius:8px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
-.section-title-group{flex:1;}
-.section-title{font-size:15px;font-weight:700;outline:none;}
-.section-desc{font-size:12px;color:var(--text-muted);margin-top:1px;outline:none;}
+.section-title-group{flex:1;min-width:0;overflow:hidden;}
+.section-title{font-size:15px;font-weight:700;outline:none;word-break:keep-all;white-space:normal;}
+.section-desc{font-size:12px;color:var(--text-muted);margin-top:1px;outline:none;word-break:keep-all;}
 body.edit-mode .section-title[contenteditable],body.edit-mode .section-desc[contenteditable]{border-bottom:1px dashed var(--primary-mid);cursor:text;padding-bottom:1px;}
 .section-toggle{font-size:15px;color:var(--text-muted);transition:transform .2s;flex-shrink:0;}
 .section.collapsed .section-toggle{transform:rotate(-90deg);}
@@ -458,6 +458,7 @@ body.edit-mode .add-section-btn{display:block;}
   padding:6px 20px;
   position:sticky; top:57px; z-index:190;
   flex-wrap:wrap; align-items:center; gap:4px;
+  overflow-x:auto;
 }
 body.edit-mode #ribbon{ display:flex; }
 .ribbon-group{ display:flex; flex-direction:column; align-items:center; gap:3px; }
